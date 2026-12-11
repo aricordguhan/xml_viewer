@@ -18,11 +18,12 @@
   --code-bg:#f1f3f6;
   --x-tag:#0b57d0;--x-attr:#8a3ffc;--x-val:#0a7a3d;--x-com:#8793a0;--x-punc:#5a6774;
   --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 20px rgba(16,24,40,.06);
+  --panel-head:#ebf0f5;--thead-bg:#f8fafc;--panel-border:transparent;--check-accent:#ccc;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0d1116;--surface:#161b22;--surface-2:#1b2129;--text:#e5e9ee;--muted:#9aa5b1;--faint:#6f7b88;
+    --bg:#0d1116;--surface:#161b22;--surface-2:#1f262f;--text:#e5e9ee;--muted:#9aa5b1;--faint:#6f7b88;
     --border:#29313b;--border-strong:#3a4450;--rule:#c9d1d9;
     --accent:#3fb6ad;--accent-ink:#04201e;--accent-soft:#12302d;
     --warn:#f0b54a;--warn-bg:#2a2213;--warn-border:#5a4520;
@@ -31,11 +32,12 @@
     --code-bg:#1f2630;
     --x-tag:#7cb7ff;--x-attr:#d2a8ff;--x-val:#7ee0a1;--x-com:#6f7b88;--x-punc:#9aa5b1;
     --shadow:0 1px 2px rgba(0,0,0,.3);
+    --panel-head:var(--surface-2);--thead-bg:#1a2028;--panel-border:var(--border);--check-accent:#6f7b88;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0d1116;--surface:#161b22;--surface-2:#1b2129;--text:#e5e9ee;--muted:#9aa5b1;--faint:#6f7b88;
+  --bg:#0d1116;--surface:#161b22;--surface-2:#1f262f;--text:#e5e9ee;--muted:#9aa5b1;--faint:#6f7b88;
   --border:#29313b;--border-strong:#3a4450;--rule:#c9d1d9;
   --accent:#3fb6ad;--accent-ink:#04201e;--accent-soft:#12302d;
   --warn:#f0b54a;--warn-bg:#2a2213;--warn-border:#5a4520;
@@ -44,6 +46,7 @@
   --code-bg:#1f2630;
   --x-tag:#7cb7ff;--x-attr:#d2a8ff;--x-val:#7ee0a1;--x-com:#6f7b88;--x-punc:#9aa5b1;
   --shadow:0 1px 2px rgba(0,0,0,.3);
+  --panel-head:var(--surface-2);--thead-bg:#1a2028;--panel-border:var(--border);--check-accent:#6f7b88;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -70,7 +73,7 @@ a{color:var(--accent)}
 .btn:focus-visible,.tab:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .btn svg{width:15px;height:15px;flex:none}
 
-main{max-width:1060px;margin:0 auto;padding:16px 24px 64px}
+main{max-width:1240px;margin:0 auto;padding:16px 24px 64px}
 .subbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .tabs{display:inline-flex;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:3px}
 .tab{border:0;background:transparent;padding:5px 14px;border-radius:7px;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
@@ -84,6 +87,11 @@ main{max-width:1060px;margin:0 auto;padding:16px 24px 64px}
 .checks{background:var(--surface);border:1px solid var(--warn-border);border-left:4px solid var(--warn);border-radius:12px;padding:14px 18px;margin-bottom:16px}
 .checks.all-ok{border-color:var(--ok-border);border-left-color:var(--ok)}
 .checks-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+details.checks>summary{list-style:none;cursor:pointer}
+details.checks>summary::-webkit-details-marker{display:none}
+details.checks>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);margin:0 4px 0 2px;transition:transform .15s}
+details.checks[open]>summary::after{transform:rotate(45deg)}
+.passed-open ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:3px;font-size:12.5px;color:var(--muted)}
 .checks-head h2{font-size:15px;margin:0}
 .checks-icon{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--warn);color:var(--surface)}
 .all-ok .checks-icon{background:var(--ok)}
@@ -112,81 +120,116 @@ details.passed ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px;
 .alert pre{white-space:pre-wrap;word-break:break-word;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12.5px;margin:10px 0 0}
 .notice{border:1px solid var(--warn-border);background:var(--warn-bg);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px}
 
-/* Invoice sheet */
-.sheet{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:36px 40px 40px}
-.doc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;padding-bottom:22px;border-bottom:2px solid var(--rule)}
-.lh-name{font-size:21px;font-weight:750;line-height:1.25}
-.lh-sub{color:var(--muted);margin-top:2px}
-.lh-trn{margin-top:10px;font-size:13.5px}
-.lbl{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.doc-title{text-align:right;flex-shrink:0}
-.doc-title h1{margin:0;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.doc-no{font-size:15px;font-weight:650;margin-top:6px}
-.doc-type{color:var(--muted);font-size:13px}
-.badges{margin-top:6px;display:flex;gap:6px;justify-content:flex-end}
-.spec{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:1px 7px}
-.amount-due{display:inline-block;margin-top:12px;padding:9px 14px;border-radius:10px;background:var(--accent-soft);text-align:right}
-.ad-lbl{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.ad-val{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
-.blk{margin-top:26px}
-h2.sec{font-size:11px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-.sec-note{font-weight:500;letter-spacing:0;text-transform:none;color:var(--faint);margin-left:6px}
-.meta{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));border:1px solid var(--border);border-radius:10px;overflow:hidden}
-.meta>div{padding:8px 12px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);margin:0 -1px -1px 0}
-.meta .k{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.meta .v{font-weight:600;word-break:break-word}
-.notes p{margin:0 0 4px;white-space:pre-wrap}
-.parties{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.party{border:1px solid var(--border);border-radius:10px;padding:14px 16px;min-width:0}
-.party h2.sec{margin-bottom:6px}
-.pname{font-weight:700;font-size:15px;line-height:1.3}
-.psub{color:var(--muted);font-size:12.5px}
-address.addr{font-style:normal;margin:6px 0 10px;line-height:1.45}
-dl.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 12px;margin:0;font-size:13px}
-dl.kv dt{color:var(--muted)}
-dl.kv dd{margin:0;word-break:break-word}
-.scheme{display:inline-block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:10.5px;font-weight:600;line-height:1.5;padding:0 6px;border-radius:5px;background:var(--code-bg);color:var(--muted);border:1px solid var(--border);margin-left:5px;vertical-align:1px;white-space:nowrap}
-.tbl-wrap{overflow-x:auto}
-table.grid{width:100%;border-collapse:collapse;font-size:13px}
-table.grid th{text-align:left;font-size:10.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px;border-bottom:1.5px solid var(--border-strong);white-space:nowrap}
-table.grid td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:top}
-table.grid tfoot td{font-weight:700;border-bottom:0;border-top:1.5px solid var(--border-strong)}
-table.grid .num,.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.c-no{width:28px;color:var(--muted)}
-.c-item{min-width:220px}
-.item-name{font-weight:650}
-.item-desc{color:var(--muted)}
-.item-props,.item-meta{font-size:12px;color:var(--faint);margin-top:3px}
-.item-props>span+span::before,.item-meta>span+span::before{content:"·";margin:0 6px;color:var(--border-strong)}
-.item-meta .lbl{font-size:9.5px;color:var(--faint)}
-.item-meta .scheme{font-size:9.5px;margin-left:3px}
-.item-note{font-size:12px;color:var(--muted);font-style:italic;margin-top:2px}
-.unit{color:var(--muted);font-size:12px}
-.sub{font-size:11.5px;color:var(--faint);white-space:nowrap}
-.ac+.ac{margin-top:4px}
-.strong{font-weight:700}
-.cur-diff{color:var(--err);font-weight:700;font-size:11px}
-.sum-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
-.totals{border:1px solid var(--border);border-radius:10px;padding:8px 16px;background:var(--surface-2)}
-.t-row{display:flex;justify-content:space-between;gap:16px;padding:4px 0;font-size:13.5px}
-.t-row.sub{border-top:1px solid var(--border);margin-top:4px;padding-top:7px;font-weight:650;font-size:13.5px;color:inherit}
-.t-row.due{border-top:2px solid var(--rule);margin-top:6px;padding-top:9px;font-size:16.5px;font-weight:800}
-.t-row.alt{color:var(--muted);font-size:12.5px;border-top:1px dashed var(--border-strong);margin-top:6px;padding-top:7px}
-.vat-alt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;padding:8px 12px;border:1px dashed var(--border-strong);border-radius:8px;font-size:13px;flex-wrap:wrap}
-.vat-alt table{flex-basis:100%}
-table.vat td:first-child{white-space:nowrap}
-.pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.pay-card{border:1px solid var(--border);border-radius:10px;padding:12px 16px}
-.pay-title{font-weight:700;margin-bottom:6px}
-dl.acct{border-top:1px dashed var(--border);margin-top:8px;padding-top:8px}
-.terms{margin-top:12px}
-.terms p{margin:2px 0}
-.tech dl.kv,.envelope dl.kv{font-size:12.5px}
-.env-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
-.wrap{white-space:normal;word-break:break-all}
-.empty{color:var(--err);font-style:italic;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-tr.bad td{background:var(--err-bg)}
-a.dl{font-weight:600}
+/* Empty state (shown until a document is loaded) */
+#empty-wrap{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 0}
+#load-error{width:min(660px,100%)}
+#load-error:empty{display:none}
+#load-error .alert{margin:0}
+#load-error .inv{margin-top:12px}
+.empty-card{width:min(660px,100%);background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:32px 32px 22px;text-align:center}
+.empty-icon{width:58px;height:58px;margin:0 auto 14px;border-radius:16px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.empty-icon svg{width:30px;height:30px}
+.empty-card h2{margin:0 0 4px;font-size:20px;line-height:1.3}
+.empty-sub{margin:0 0 20px;color:var(--muted)}
+.drop-zone{border:2px dashed var(--border-strong);border-radius:12px;padding:22px 16px 16px;background:var(--surface-2)}
+.empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.empty-actions .btn{padding:9px 16px;font-size:14px}
+.drop-hint{margin:12px 0 0;color:var(--muted);font-size:13px}
+.link-btn{appearance:none;background:none;border:0;padding:0;font:inherit;color:var(--accent);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.link-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.empty-sample{margin:16px 0 0;font-size:13.5px}
+.empty-privacy{margin:12px 0 0;color:var(--faint);font-size:12px;display:flex;align-items:center;justify-content:center;gap:5px}
+.empty-privacy svg{width:13px;height:13px}
+body.is-empty .subbar,body.is-empty #view-invoice,body.is-empty #view-raw,body.is-empty .hint-foot,
+body.is-empty #btn-print,body.is-empty #btn-close{display:none!important}
+body:not(.is-empty) #empty-wrap{display:none}
+
+/* Invoice view: bilingual layout (English left, Arabic right) */
+.sheet{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:24px}
+.inv{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;font-weight:400;color:var(--text)}
+.inv table{border-collapse:collapse;width:100%}
+.inv th,.inv td{padding:8px;font-size:14px;vertical-align:top}
+.inv th{text-align:left}
+.inv thead,.inv tfoot{background:var(--thead-bg)}
+.inv .right{text-align:right}
+.inv .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.inv .panel{border-radius:12px;padding:12px;border:1px solid var(--panel-border);min-width:0}
+.inv h3{margin:0;padding:.5em;background:var(--panel-head);font-size:15px;font-weight:650;line-height:1.35}
+.inv .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px;align-items:start}
+
+.section-heading{display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;gap:14px;direction:ltr}
+.section-heading .heading-en{flex:1 1 50%;min-width:0;text-align:left;direction:ltr}
+.section-heading .heading-ar{flex:1 1 50%;min-width:0;text-align:right;direction:rtl;unicode-bidi:isolate}
+.section-heading .heading-code{font-weight:400}
+
+.hdr-details{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:10px}
+.inv .hdr-details th,.inv .hdr-details td{padding:1px 4px;font-size:13px;line-height:1.5;vertical-align:top}
+.hdr-details .hdr-en{width:31%;font-weight:600;text-align:left;direction:ltr;overflow-wrap:break-word}
+.hdr-details .hdr-value{width:44%;font-weight:400;text-align:left;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;word-break:break-word}
+.hdr-details .hdr-ar{width:25%;font-weight:600;text-align:right;direction:rtl;unicode-bidi:isolate;overflow-wrap:break-word}
+
+/* Panels: two equal columns; a missing section never reserves an empty cell. */
+.party-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:5px}
+.party-card{min-width:0}
+.compact-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;align-items:start;margin-top:12px}
+.section-details{margin-top:8px}
+.inv .party-card .section-details th,.inv .party-card .section-details td{padding:1px 4px;font-size:12px;line-height:1.45}
+.party-card .section-details .hdr-en{width:31%}
+.party-card .section-details .hdr-value{width:39%}
+.party-card .section-details .hdr-ar{width:30%}
+.header-grid{margin-top:0}
+.empty-column{visibility:hidden;pointer-events:none}
+.inv .header-card{background:var(--panel-head)}
+.header-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.header-title-row h1{margin:0;font-size:1.45rem;line-height:1.3;min-width:0;overflow-wrap:break-word;flex:1 1 auto}
+
+/* Payment means: every method under one EN / AR label */
+.payment-means-value .payment-method-entry{display:block}
+.payment-means-value .payment-method-entry+.payment-method-entry{margin-top:4px}
+.payment-means-value .payment-method-name{font-weight:600;display:block}
+.payment-means-value .payment-account-line{display:block;line-height:1.4}
+.payment-means-value .payment-account-label{font-weight:400;white-space:nowrap}
+.payment-means-value .payment-account-number{overflow-wrap:anywhere;word-break:break-word}
+.multi-line{display:block}
+
+/* Transaction type flags */
+.tx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 8px;margin-top:6px}
+.tx-grid label{display:flex;align-items:center;gap:8px;padding:4px;font-size:12.5px;line-height:1.4}
+.inv input[type="checkbox"][disabled]{cursor:not-allowed;accent-color:var(--check-accent);transform:scale(1.2);vertical-align:middle;margin:0 3px;flex:none}
+.tx-grid label.on,.tx-grid label:has(input[type="checkbox"][disabled]:checked){font-weight:600}
+
+/* Lines, tax breakdown, totals */
+.inv .lines-head{margin-top:12px}
+.inv .lines-wrap{overflow-x:auto;margin-top:2px}
+.inv table.lines th{font-size:12px;font-weight:650;vertical-align:bottom;line-height:1.3}
+.inv table.lines td{font-size:12.5px;border-bottom:1px solid var(--border)}
+.inv table.lines th,.inv table.lines td{padding:7px 5px}
+.inv table.lines td.desc{min-width:150px}
+.th-ar{display:block;font-weight:500;color:var(--muted)}
+.inv .cur{opacity:.7;font-size:.86em;margin-left:2px}
+.inv .cur.cur-diff{opacity:1;color:var(--err);font-weight:700}
+.inv .sub-line{font-size:.9em;opacity:.85}
+.inv .sub-line b{font-weight:700}
+.inv .item-sub{color:var(--muted);font-size:.95em}
+.inv table.vat td,.inv table.vat th,.inv table.totals td{font-size:13px}
+.inv table.vat tfoot th{font-weight:650}
+.inv .vat-ex{display:block;font-size:12px;color:var(--muted)}
+.inv table.totals td{font-weight:600;border-bottom:1px solid var(--border)}
+.inv table.totals tr.due td{font-size:16px;font-weight:700;border-top:2px solid var(--rule);border-bottom:0}
+.inv .extra-panels{display:grid;gap:12px;margin-top:12px}
+.inv a.dl{font-weight:600}
+.inv-footer{margin-top:24px;font-size:.8rem;color:var(--muted);text-align:left}
+.inv-footer div{overflow-wrap:anywhere}
+.inv table.lines td.qty{min-width:88px}
+.inv .bq-unit{opacity:.7;margin-left:1px}
+.inv table.att th{font-size:12px;font-weight:650;vertical-align:bottom;line-height:1.3}
+.inv table.att td{font-size:13px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.inv .ac-panel{margin-top:12px}
+.inv .hdr-value.bad{background:var(--err-bg)}
+.inv .empty{color:var(--err);font-style:italic}
+.inv .env-cols{margin-top:0}
+.inv .sums{margin-top:12px}
+.alert pre.err-excerpt{white-space:pre;overflow-x:auto;word-break:normal}
 
 /* Raw XML */
 .raw-tools{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
@@ -211,16 +254,18 @@ dialog::backdrop{background:rgba(10,20,30,.45)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .hint-foot{text-align:center;color:var(--faint);font-size:12px;margin-top:18px}
 
-@media screen and (max-width:760px){
+@media screen and (max-width:700px){
   .appbar{padding:10px 14px}
   main{padding:12px 12px 48px}
-  .sheet{padding:22px 18px}
-  .doc-head{flex-direction:column}
-  .doc-title{text-align:left}
-  .badges{justify-content:flex-start}
-  .sum-wrap,.env-grid{grid-template-columns:1fr}
+  .sheet{padding:14px}
+  .party-grid,.compact-panels,.inv .two-col,.tx-grid{grid-template-columns:minmax(0,1fr)}
+  .empty-column{display:none}
+  .inv table.att{min-width:540px}
   .warn-item{grid-template-columns:1fr;gap:2px}
   .privacy{margin-left:0}
+  .checks-note{margin-left:0;flex-basis:100%;order:5}
+  .empty-card{padding:24px 16px 18px}
+  #empty-wrap{min-height:60vh}
 }
 
 /* Print: A4, invoice only, always light */
@@ -234,39 +279,48 @@ dialog::backdrop{background:rgba(10,20,30,.45)}
     --ok:#1b7a3a;--ok-bg:#e9f6ed;--ok-border:#b9e0c6;
     --err:#b42318;--err-bg:#fdeceb;--err-border:#f2b8b3;
     --code-bg:#f1f3f6;--shadow:none;color-scheme:light;
+    --panel-head:#ebf0f5;--thead-bg:#f8fafc;--panel-border:transparent;--check-accent:#888;
   }
   body{background:#fff;font-size:10pt}
-  .appbar,.subbar,.checks,#view-raw,.drop-overlay,dialog,.toast,.hint-foot,.notice,.no-print{display:none!important}
+  .appbar,.subbar,.checks,#view-raw,#empty-wrap,.drop-overlay,dialog,.toast,.hint-foot,.notice,.no-print{display:none!important}
   #view-invoice{display:block!important}
   main{max-width:none;margin:0;padding:0}
   .sheet{border:0;border-radius:0;box-shadow:none;padding:0}
-  .tbl-wrap{overflow:visible}
-  table.grid{font-size:8.8pt}
-  table.grid th{font-size:7.5pt;padding:6px 5px}
-  table.grid td{padding:7px 5px}
-  .c-item{min-width:0}
-  .parties{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-  .party{padding:9px 11px}
-  .pname{font-size:10.5pt}
-  address.addr{margin:3px 0 6px}
-  dl.kv{font-size:8.4pt;gap:1px 8px}
-  .scheme{font-size:6.8pt;padding:0 4px;margin-left:3px}
-  .blk{margin-top:18px}
-  .doc-head{padding-bottom:14px}
-  .doc-title h1{font-size:22pt}
-  .amount-due{margin-top:8px;padding:6px 12px}
-  .ad-val{font-size:15pt}
-  .meta>div{padding:6px 10px}
-  .sum-wrap{grid-template-columns:minmax(0,1fr) 280px;gap:20px}
-  table.grid tr,.party,.totals,.pay-card,.vat-alt,.meta,.sum-wrap,.doc-head{break-inside:avoid}
+  .inv{font-size:9pt}
+  .header-title-row h1{font-size:14pt}
+  .header-title-row .heading-en,.header-title-row .heading-ar{flex:0 1 auto}
+  .inv .small{font-size:7pt}
+  .inv h3{font-size:10pt;padding:.35em .5em}
+  .inv .panel{padding:6px 8px}
+  .inv th,.inv td{padding:4px 5px}
+  .inv .hdr-details th,.inv .hdr-details td,.inv .party-card .section-details th,.inv .party-card .section-details td{font-size:8pt;line-height:1.4;padding:1px 3px}
+  .section-details{margin-top:5px}
+  .compact-panels{gap:6px 12px;margin-top:6px}
+  .tx-grid label{font-size:7.8pt;padding:2px}
+  .inv input[type="checkbox"][disabled]{transform:none}
+  .inv .lines-head{margin-top:8px}
+  .inv .lines-wrap{overflow:visible}
+  .inv table.lines th,.inv table.att th{font-size:6.8pt;padding:4px 3px}
+  .inv table.lines td,.inv table.att td{font-size:7.6pt;padding:4px 3px}
+  .inv table.lines td.desc{min-width:0}
+  .inv table.lines td.qty{min-width:0}
+  .inv table.lines .cur{display:block;margin-left:0}
+  .inv .sub-line{font-size:6.8pt}
+  .inv table.vat td,.inv table.vat th,.inv table.totals td{font-size:8pt}
+  .inv .vat-ex{font-size:7pt}
+  .inv table.totals tr.due td{font-size:10.5pt}
+  .inv .two-col{gap:12px}
+  .inv .sums,.inv .ac-panel,.inv .extra-panels{margin-top:8px}
+  .inv-footer{margin-top:12px;font-size:7pt}
+  .inv .panel,.inv tr,.header-grid,.inv-footer{break-inside:avoid}
+  .inv h3,.lines-head{break-after:avoid}
   thead{display:table-header-group}
-  h2.sec{break-after:avoid}
-  .amount-due,.spec,.totals,.scheme,.meta,tr.bad td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .inv h3,.inv .header-card,.inv thead,.inv tfoot,.inv .hdr-value.bad{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   a{color:inherit;text-decoration:none}
 }
 </style>
 </head>
-<body>
+<body class="is-empty">
 <header class="appbar">
   <div class="brand"><span class="logo" aria-hidden="true">AE</span><span>E-Invoice Viewer<small>PINT AE · UBL 2.1</small></span></div>
   <div class="actions">
@@ -277,11 +331,34 @@ dialog::backdrop{background:rgba(10,20,30,.45)}
     <button class="btn" id="btn-sample" type="button">Load sample</button>
     <button class="btn" id="btn-print" type="button" title="Print or save as PDF (Ctrl+P)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Print / PDF</button>
+    <button class="btn" id="btn-close" type="button" title="Close this document and return to the start screen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close</button>
     <button class="btn" id="btn-theme" type="button" title="Switch colour theme">Theme: Auto</button>
   </div>
 </header>
 
 <main>
+  <div id="empty-wrap">
+    <div id="load-error"></div>
+    <section class="empty-card" aria-labelledby="es-title">
+      <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 18v-6"/><path d="m9 14 3-3 3 3"/></svg></div>
+      <h2 id="es-title">Open a UAE e-invoice</h2>
+      <p class="empty-sub">Upload an XML file or paste the XML to view it as an invoice</p>
+      <div class="drop-zone">
+        <div class="empty-actions">
+          <button class="btn primary" id="es-upload" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Upload XML file</button>
+          <button class="btn" id="es-paste" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>Paste XML</button>
+        </div>
+        <p class="drop-hint">or drag and drop an .xml file here · Ctrl+V to paste</p>
+      </div>
+      <p class="empty-sample"><button class="link-btn" id="es-sample" type="button">Try the sample invoice</button></p>
+      <p class="empty-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Processed in your browser. Nothing is uploaded or stored.</p>
+      <noscript><div class="alert" style="margin:16px 0 0;text-align:left"><h2>JavaScript is required</h2><p>This viewer runs entirely in your browser and needs JavaScript enabled.</p></div></noscript>
+    </section>
+  </div>
+
   <div class="subbar">
     <div class="tabs" role="tablist" aria-label="View">
       <button class="tab" role="tab" type="button" id="tab-invoice" data-tab="invoice" aria-selected="true" aria-controls="view-invoice">Invoice <span class="count" id="warn-count" hidden></span></button>
@@ -291,9 +368,7 @@ dialog::backdrop{background:rgba(10,20,30,.45)}
     <div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Processed in your browser. Nothing is uploaded or stored.</div>
   </div>
 
-  <section id="view-invoice" role="tabpanel" aria-labelledby="tab-invoice">
-    <noscript><div class="alert"><h2>JavaScript is required</h2><p>This viewer runs entirely in your browser and needs JavaScript enabled.</p></div></noscript>
-  </section>
+  <section id="view-invoice" role="tabpanel" aria-labelledby="tab-invoice"></section>
 
   <section id="view-raw" role="tabpanel" aria-labelledby="tab-raw" hidden>
     <div class="raw-tools">
@@ -1442,230 +1517,265 @@ function processXml(input) {
 }
 
 /* ============================================================
-   8. Rendering
+   8. Rendering: bilingual invoice view (English left, Arabic right).
+   Every value goes through h``; nothing from the XML is inserted raw.
    ============================================================ */
-const kv = (k, v) => (isBlank(v) ? '' : h`<dt>${k}</dt><dd>${v}</dd>`);
 const mono = v => (v ? h`<span class="mono">${v}</span>` : '');
-function schemeBadge(code) {
-  if (!code) return '';
-  const n = SCHEMES[code] || SCHEMES[code.toUpperCase()];
-  return h`<span class="scheme" title="${n ? `${n} (scheme ${code})` : `Scheme ${code}`}">${n ? `${code} · ${n}` : code}</span>`;
-}
-function idHtml(id) {
-  if (!id) return '';
-  return h`<span class="mono">${id.value}</span>${schemeBadge(id.scheme)}${id.agency && id.agency !== id.scheme ? schemeBadge(id.agency) : ''}${id.agencyName ? h` <span class="muted small">${id.agencyName}</span>` : ''}`;
-}
-function addressHtml(a) {
+const AR = s => h`<span lang="ar" dir="rtl">${s}</span>`;
+const isoDate = s => { const m = /^(\d{4}-\d{2}-\d{2})/.exec(s || ''); return m ? m[1] : (s || ''); };
+const dmyDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : (s || ''); };
+const isoPeriod = p => (p ? [isoDate(p.start), isoDate(p.end)].filter(Boolean).join(' – ') + (p.code ? ` (code ${p.code})` : '') : '');
+const idText = id => (id ? id.value + (id.scheme ? ` (${id.scheme})` : '') : '');
+const addressText = a => (a ? [...a.lines, a.city, a.zip, a.subentity, a.country].filter(Boolean).join(', ') : '');
+const numAmt = (v, cur) => (v == null ? null : { raw: String(v), value: v, cur: cur || '' });
+
+/* Amount with 2 decimals and a faded "(CUR)" suffix. digits > 2 keeps extra
+   precision that the XML really has (unit prices such as 0.125). */
+function money2(a, docCur, digits) {
   if (!a) return '';
-  const out = [...a.lines];
-  const em = EMIRATES[(a.subentity || '').toUpperCase()];
-  let cityLine = [a.zip, a.city].filter(Boolean).join(' ');
-  if (a.subentity) {
-    const sub = em ? (em.toLowerCase() === (a.city || '').toLowerCase() ? `(${a.subentity})` : `${em} (${a.subentity})`) : a.subentity;
-    cityLine = cityLine ? `${cityLine}${sub.startsWith('(') ? ' ' : ', '}${sub}` : sub;
-  }
-  if (cityLine) out.push(cityLine);
-  if (a.country) out.push(countryName(a.country));
-  return out.length ? h`<address class="addr">${out.map(l => h`<div>${l}</div>`)}</address>` : '';
+  if (a.value == null) return a.raw;
+  const c = a.cur || docCur || '';
+  const diff = !!(a.cur && docCur && a.cur !== docCur);
+  const s = digits ? fmtDec(a.raw, 2, digits) : NF2.format(a.value);
+  return h`${s}${c ? h`<span class="cur${diff ? ' cur-diff' : ''}"${diff ? h` title="${`Not in the document currency (${docCur})`}"` : ''}>(${c})</span>` : ''}`;
 }
-function partyCard(title, p, d) {
-  if (!p) return '';
-  const main = p.legalName || p.name;
-  const trading = p.name && p.legalName && p.name !== p.legalName ? p.name : '';
-  const otherTax = p.taxSchemes.filter(t => t.companyId && t.companyId !== p.vatId);
-  return h`<section class="party">
-    <h2 class="sec">${title}</h2>
-    ${main ? h`<div class="pname">${main}</div>` : ''}
-    ${trading ? h`<div class="psub">Trading name: ${trading}</div>` : ''}
-    ${addressHtml(p.address)}
-    <dl class="kv">
-      ${kv(trnLabel(d, p), mono(p.vatId))}
-      ${otherTax.map(t => kv(`${t.scheme || 'Tax'} ID`, mono(t.companyId)))}
-      ${kv('Endpoint', idHtml(p.endpoint))}
-      ${p.ids.map(i => kv('Party ID', idHtml(i)))}
-      ${p.legalIds.map(i => kv('Legal reg.', idHtml(i)))}
-      ${kv('Legal form', p.legalForm)}
-      ${kv('Contact', p.contact.name)}
-      ${kv('Phone', p.contact.phone)}
-      ${kv('Email', p.contact.email)}
-    </dl>
-  </section>`;
+/* One field row: English label | value (LTR, isolated) | Arabic label. Empty values give no row. */
+function frow(en, ar, value, cls) {
+  if (isBlank(value)) return '';
+  return h`<tr><th class="hdr-en" scope="row" dir="ltr">${en}:</th><td class="hdr-value${cls ? ' ' + cls : ''}" dir="ltr"><bdi dir="ltr">${value}</bdi></td><td class="hdr-ar" lang="ar" dir="rtl">${ar}:</td></tr>`;
 }
-function deliveryCard(dl) {
-  return h`<section class="party">
-    <h2 class="sec">Delivery</h2>
-    ${dl.partyName ? h`<div class="pname">${dl.partyName}</div>` : ''}
-    ${addressHtml(dl.address)}
-    <dl class="kv">
-      ${kv('Delivered', fmtDate(dl.date))}
-      ${kv('Location', dl.locationName)}
-      ${kv('Location ID', idHtml(dl.locationId))}
-    </dl>
-  </section>`;
+const ftable = rows => (isBlank(rows) ? '' : h`<table class="hdr-details section-details" dir="ltr"><tbody>${rows}</tbody></table>`);
+const heading = (en, ar, code) => h`<h3 class="section-heading"><span class="heading-en">${en}${code ? h` <span class="heading-code">${code}</span>` : ''}</span><span class="heading-ar" lang="ar" dir="rtl">${ar}</span></h3>`;
+const bil = (en, ar) => h`<span class="section-heading"><span class="heading-en">${en}</span><span class="heading-ar" lang="ar" dir="rtl">${ar}</span></span>`;
+const th2 = (en, ar, cls) => h`<th scope="col"${cls ? h` class="${cls}"` : ''}>${en}${ar ? h`<span class="th-ar" lang="ar" dir="rtl">${ar}</span>` : ''}</th>`;
+function panel(en, ar, rows, cls) {
+  if (isBlank(rows)) return '';
+  return h`<section class="panel party-card ${cls}">${heading(en, ar)}${ftable(rows)}</section>`;
 }
-function metaGrid(d) {
-  const items = [
-    ['Issue date', d.issueDate ? fmtDate(d.issueDate) + (d.issueTime ? ', ' + fmtTime(d.issueTime) : '') : ''],
-    ['Due date', fmtDate(d.dueDate)],
-    ['Tax point date', fmtDate(d.taxPointDate)],
-    ...d.periods.map(p => ['Invoice period', periodText(p)]),
-    ['Currency', d.currency ? d.currency + (d.taxCurrency && d.taxCurrency !== d.currency ? ` (VAT also in ${d.taxCurrency})` : '') : ''],
-    ['Buyer reference', d.buyerReference],
-    ['Purchase order', d.orderRef],
-    ['Sales order', d.salesOrderRef],
-    ...d.billingRefs.map(b => [/CreditNote/.test(b.kind) ? 'Preceding credit note' : 'Preceding invoice', b.id + (b.date ? ` (${fmtDate(b.date)})` : '')]),
-    ['Contract', d.contractRefs.join(', ')],
-    ['Project', d.projectRefs.join(', ')],
-    ['Despatch advice', d.despatchRefs.join(', ')],
-    ['Receipt advice', d.receiptRefs.join(', ')],
-    ['Tender or lot', d.originatorRefs.join(', ')],
-    ['Accounting cost', d.accountingCost],
-  ].filter(([, v]) => v);
-  return items.length ? h`<section class="blk"><div class="meta">${items.map(([k, v]) => h`<div><div class="k">${k}</div><div class="v">${v}</div></div>`)}</div></section>` : '';
-}
-function vatCat(tc) {
+function taxPct(tc) {
   if (!tc || !tc.id) return '';
-  return h`<span title="${TAX_CATEGORIES[tc.id] || ''}">${tc.id}</span>${tc.percent !== '' ? h` ${fmtPct(tc.percent)}` : ''}`;
+  const name = TAX_CATEGORIES[tc.id];
+  return h`<span${name ? h` title="${name}"` : ''}>${tc.id}${tc.percent !== '' ? ' ' + fmtPct(tc.percent) : ''}</span>`;
 }
-function itemCell(l) {
-  const meta = [];
-  const idPart = (label, id) => { if (id) meta.push(h`<span><span class="lbl">${label}</span> ${id.value}${schemeBadge(id.scheme)}</span>`); };
-  idPart('Seller ID', l.sellerId);
-  idPart('Buyer ID', l.buyerId);
-  idPart('Standard ID', l.standardId);
-  l.classifications.forEach(c => meta.push(h`<span><span class="lbl">Class.</span> ${c.value}${c.list ? ` (${c.list})` : ''}</span>`));
-  if (l.origin) meta.push(h`<span><span class="lbl">Origin</span> ${countryName(l.origin)}</span>`);
-  if (l.orderLineRef) meta.push(h`<span><span class="lbl">PO line</span> ${l.orderLineRef}</span>`);
-  if (l.period) meta.push(h`<span><span class="lbl">Period</span> ${periodText(l.period)}</span>`);
-  if (l.accountingCost) meta.push(h`<span><span class="lbl">Cost centre</span> ${l.accountingCost}</span>`);
-  l.docRefs.forEach(r => meta.push(h`<span><span class="lbl">Doc. ref.</span> ${r}</span>`));
-  return h`${l.name ? h`<div class="item-name">${l.name}</div>` : ''}
-    ${l.descriptions.map(x => h`<div class="item-desc">${x}</div>`)}
-    ${l.props.length ? h`<div class="item-props">${l.props.map(p => h`<span>${p.name}: ${p.value}</span>`)}</div>` : ''}
-    ${meta.length ? h`<div class="item-meta">${meta}</div>` : ''}
-    ${l.notes.map(n => h`<div class="item-note">${n}</div>`)}
-    ${l.subLines ? h`<div class="item-note">${l.subLines} sub-line(s) not shown</div>` : ''}`;
+
+/* A. Header card */
+function docTitle(d) {
+  if (d.kind === 'CreditNote') return ['Credit Note', 'إشعار دائن'];
+  if (d.typeCode === '388') return ['Tax Invoice', 'فاتورة ضريبية'];
+  return ['Commercial Invoice', 'فاتورة تجارية'];
 }
-function priceCell(l, cur) {
-  if (!l.price) return '';
-  const bq = num(l.baseQty);
-  const gross = l.priceAC.find(a => !a.isCharge);
-  return h`${priceFmt(l.price, cur)}
-    ${bq != null && bq !== 1 ? h`<div class="sub">per ${fmtQty(l.baseQty)} ${unitShort(l.baseUnit || l.unit, l.baseQty)}</div>` : ''}
-    ${gross && gross.base ? h`<div class="sub">list ${priceFmt(gross.base, cur)} − ${priceFmt(gross.amount, cur)}</div>` : ''}`;
-}
-const acList = (list, cur) => list.map(a => h`<div class="ac"><div>${a.isCharge ? '+' : '−'}${money(a.amount, cur)}</div><div class="sub">${a.reason || a.reasonCode || (a.isCharge ? 'Charge' : 'Allowance')}${a.multiplier ? ` (${fmtPct(a.multiplier)})` : ''}</div></div>`);
-function linesTable(d) {
-  if (!d.lines.length) return h`<p class="muted">No ${d.kind === 'CreditNote' ? 'credit note' : 'invoice'} lines found.</p>`;
-  const cur = d.currency;
-  const hasAC = d.lines.some(l => l.allowanceCharges.length);
-  const hasVat = d.lines.some(l => l.vatAmount);
-  const hasIncl = d.lines.some(l => l.inclAmount);
-  return h`<div class="tbl-wrap"><table class="grid lines">
-    <thead><tr>
-      <th class="c-no">#</th><th>Item</th><th class="num">Qty</th><th class="num">Unit price</th>
-      ${hasAC ? h`<th class="num">Allow. / charges</th>` : ''}
-      <th class="num">Net amount</th><th class="num">VAT</th>
-      ${hasVat ? h`<th class="num">VAT amount</th>` : ''}
-      ${hasIncl ? h`<th class="num">Incl. VAT</th>` : ''}
-    </tr></thead>
-    <tbody>${d.lines.map(l => h`<tr>
-      <td class="c-no">${l.id}</td>
-      <td class="c-item">${itemCell(l)}</td>
-      <td class="num">${fmtQty(l.qty)}${l.unit ? h` <span class="unit" title="${UNITS[l.unit] ? `${l.unit}: ${UNITS[l.unit][1]}` : `Unit code ${l.unit}`}">${unitShort(l.unit, l.qty) || l.unit}</span>` : ''}</td>
-      <td class="num">${priceCell(l, cur)}</td>
-      ${hasAC ? h`<td class="num">${acList(l.allowanceCharges, cur)}</td>` : ''}
-      <td class="num">${money(l.net, cur)}</td>
-      <td class="num">${vatCat(l.taxCat)}</td>
-      ${hasVat ? h`<td class="num">${money(l.vatAmount, cur)}</td>` : ''}
-      ${hasIncl ? h`<td class="num strong">${money(l.inclAmount, cur)}</td>` : ''}
-    </tr>`)}</tbody>
-  </table></div>`;
-}
-function allowancesBlock(d) {
-  if (!d.allowanceCharges.length) return '';
-  const cur = d.currency;
-  return h`<section class="blk"><h2 class="sec">Document allowances and charges</h2><div class="tbl-wrap"><table class="grid">
-    <thead><tr><th>Type</th><th>Reason</th><th class="num">Base amount</th><th class="num">%</th><th class="num">Amount</th><th class="num">VAT</th></tr></thead>
-    <tbody>${d.allowanceCharges.map(a => h`<tr>
-      <td>${a.isCharge ? 'Charge' : 'Allowance'}</td>
-      <td>${a.reason}${a.reasonCode ? h`<span class="scheme" title="Reason code">${a.reasonCode}</span>` : ''}</td>
-      <td class="num">${money(a.base, cur)}</td>
-      <td class="num">${a.multiplier ? fmtPct(a.multiplier) : ''}</td>
-      <td class="num">${a.isCharge ? '+' : '−'}${money(a.amount, cur)}</td>
-      <td class="num">${a.taxCats.map(vatCat)}</td>
-    </tr>`)}</tbody>
-  </table></div></section>`;
-}
-function subtotalTable(subs, cur, total) {
-  const hasEx = subs.some(s => s.cat.exemptionReason || s.cat.exemptionCode);
-  return h`<div class="tbl-wrap"><table class="grid vat">
-    <thead><tr><th>Category</th><th class="num">Rate</th><th class="num">Taxable amount</th><th class="num">VAT amount</th>${hasEx ? h`<th>Exemption reason</th>` : ''}</tr></thead>
-    <tbody>${subs.map(s => h`<tr>
-      <td><b>${s.cat.id}</b>${TAX_CATEGORIES[s.cat.id] ? h` <span class="muted">${TAX_CATEGORIES[s.cat.id]}</span>` : ''}</td>
-      <td class="num">${s.percent !== '' ? fmtPct(s.percent) : ''}</td>
-      <td class="num">${money(s.taxable, cur)}</td>
-      <td class="num">${money(s.tax, cur)}</td>
-      ${hasEx ? h`<td>${s.cat.exemptionReason}${s.cat.exemptionCode ? h`<span class="scheme" title="Exemption reason code">${s.cat.exemptionCode}</span>` : ''}</td>` : ''}
-    </tr>`)}</tbody>
-    ${total ? h`<tfoot><tr><td colspan="3">Total VAT</td><td class="num">${money(total, cur, true)}</td>${hasEx ? h`<td></td>` : ''}</tr></tfoot>` : ''}
-  </table></div>`;
-}
-function vatBlock(d) {
-  const t = d.mainTax, cur = d.currency;
-  if (!t) return h`<div><h2 class="sec">VAT breakdown</h2><p class="muted">This document has no TaxTotal.</p></div>`;
-  return h`<div><h2 class="sec">VAT breakdown</h2>
-    ${t.subtotals.length ? subtotalTable(t.subtotals, cur, t.amount) : h`<p>Total VAT: <b>${money(t.amount, cur, true)}</b></p>`}
-    ${d.otherTax.map(o => (o.amount ? h`<div class="vat-alt">
-      <span>VAT total in ${o.amount.cur || 'a second currency'}${o.amount.cur && o.amount.cur === d.taxCurrency ? ' (tax currency)' : ''}</span>
-      <b class="num">${money(o.amount, o.amount.cur, true)}</b>
-      ${o.subtotals.length ? subtotalTable(o.subtotals, o.amount.cur, null) : ''}
-    </div>` : ''))}
+function headerCard(d) {
+  const [en, ar] = docTitle(d);
+  const isCN = d.kind === 'CreditNote';
+  const typeName = INVOICE_TYPES[d.typeCode];
+  return h`<div class="party-grid header-grid">
+    <section class="panel party-card header-card">
+      <div class="header-title-row"><h1 class="section-heading"><span class="heading-en">${en}</span><span class="heading-ar" lang="ar" dir="rtl">${ar}</span></h1></div>
+      ${ftable([
+        frow('Identifier', 'رقم', d.id),
+        frow('UUID', 'المُعرِّف الفريد عالميًا', d.uuid),
+        frow('Issue date', 'تاريخ الإصدار', isoDate(d.issueDate)),
+        frow('Payment due', 'تاريخ الاستحقاق', dmyDate(d.dueDate)),
+        frow(isCN ? 'Credit note type code' : 'Invoice type code', isCN ? 'كود نوع الإشعار الدائن' : 'كود نوع الفاتورة',
+          d.typeCode ? h`<span${typeName ? h` title="${typeName}"` : ''}>${d.typeCode}</span>` : ''),
+        frow('Document currency', 'عملة المستند', d.currency),
+        d.taxCurrency && d.taxCurrency !== d.currency ? frow('Tax currency', 'عملة الضريبة', d.taxCurrency) : '',
+      ])}
+    </section>
+    <div class="empty-column" aria-hidden="true"></div>
   </div>`;
 }
-function totalsBlock(d) {
-  const t = d.totals, cur = d.currency;
-  const r = (label, a, cls, sign) => (a ? h`<div class="t-row ${cls || ''}"><span>${label}</span><span class="num">${sign || ''}${money(a, cur, true)}</span></div>` : '');
-  const one1 = d.mainTax && d.mainTax.subtotals.length === 1 && d.mainTax.subtotals[0].percent !== '';
-  const rows = [
-    r('Sum of line net amounts', t.lineExtension),
-    r('Allowances', t.allowanceTotal, '', '− '),
-    r('Charges', t.chargeTotal, '', '+ '),
-    r('Total excl. VAT', t.taxExclusive, 'sub'),
-    r('VAT' + (one1 ? ` ${fmtPct(d.mainTax.subtotals[0].percent)}` : ''), d.mainTax && d.mainTax.amount),
-    r('Total incl. VAT', t.taxInclusive, 'sub'),
-    r('Prepaid', t.prepaid, '', '− '),
-    r('Rounding', t.rounding),
-    r(d.kind === 'CreditNote' ? 'Credit total' : 'Amount due', t.payable, 'due'),
-    d.otherTax.filter(o => o.amount && o.amount.cur && o.amount.cur !== cur)
-      .map(o => h`<div class="t-row alt"><span>VAT in ${o.amount.cur}</span><span class="num">${money(o.amount, o.amount.cur, true)}</span></div>`),
-  ];
-  return isBlank(rows) ? h`<div></div>` : h`<div class="totals">${rows}</div>`;
+
+/* B. Compact panels */
+function partyPanel(en, ar, p, cls, idLabel) {
+  if (!p) return '';
+  const ep = p.endpoint;
+  return panel(en, ar, [
+    frow('Name', 'الاسم', p.legalName || p.name),
+    frow('Trading name', 'الاسم التجاري', p.name),
+    idLabel ? p.ids.map(i => frow(idLabel[0], idLabel[1], idText(i))) : '',
+    p.taxSchemes.filter(t => t.companyId).map(t => frow('TRN', 'رقم التسجيل الضريبي', `${t.companyId} (${t.scheme || 'VAT'})`)),
+    p.legalIds.map(i => [
+      frow('Legal Registration', 'التسجيل القانوني', i.value + (i.agency || i.scheme ? ` (${i.agency || i.scheme})` : '')),
+      frow('Authority Name', 'إسم جهة', i.agencyName),
+    ]),
+    frow('Address', 'العنوان', addressText(p.address)),
+    frow('Electronic address', 'العنوان الإلكتروني', ep ? (ep.scheme ? `${ep.scheme}:${ep.value}` : ep.value) : ''),
+  ], cls);
 }
-function paymentBlock(d) {
+function deliveryPanel(dl, d) {
+  const b = d.buyer;
+  return panel('Delivery', 'التسليم', [
+    frow('Actual Delivery Date', 'تاريخ التسليم الفعلي', isoDate(dl.date)),
+    frow('Deliver to', 'تسليم إلى', dl.partyName || (b ? b.legalName || b.name : '')),
+    frow('Delivery location', 'موقع التسليم', [dl.locationName, idText(dl.locationId)].filter(Boolean).join(', ')),
+    frow('Address', 'العنوان', addressText(dl.address)),
+  ], 'delivery-panel');
+}
+function paymentPanel(d) {
   const terms = d.paymentTerms.flatMap(t => t.notes);
-  if (!d.payments.length && !terms.length) return '';
-  return h`<section class="blk"><h2 class="sec">Payment</h2>
-    ${d.payments.length ? h`<div class="pay-grid">${d.payments.map(pm => h`<div class="pay-card">
-      <div class="pay-title">${PAYMENT_MEANS[pm.code] || pm.codeName || 'Payment means'}${pm.code ? h`<span class="scheme" title="UNCL4461 payment means code">${pm.code}</span>` : ''}</div>
-      <dl class="kv">
-        ${kv('Payment ref.', mono(pm.paymentIds.join(', ')))}
-        ${kv('Due date', fmtDate(pm.dueDate))}
-        ${pm.instructionNotes.map(n => kv('Note', n))}
-      </dl>
-      ${pm.accounts.map(a => h`<dl class="kv acct">
-        ${kv(isIbanLike(a.id) ? 'IBAN' : 'Account', a.id ? h`<span class="mono">${formatIban(a.id)}</span>${schemeBadge(a.scheme)}` : '')}
-        ${kv('Account name', a.name)}
-        ${kv('BIC / bank ID', mono(a.bic))}
-        ${kv('Bank', a.bank)}
-        ${kv('Currency', a.currency)}
-      </dl>`)}
-      ${pm.card ? h`<dl class="kv acct">${kv('Card', mono(pm.card.pan))}${kv('Network', pm.card.network)}${kv('Holder', pm.card.holder)}</dl>` : ''}
-      ${pm.mandate ? h`<dl class="kv acct">${kv('Mandate', mono(pm.mandate.id))}${kv('Debited account', mono(formatIban(pm.mandate.payerAccount)))}</dl>` : ''}
-    </div>`)}</div>` : ''}
-    ${terms.length ? h`<div class="terms"><div class="lbl">Payment terms</div>${terms.map(t => h`<p>${t}</p>`)}</div>` : ''}
+  const acLine = (label, value) => (value ? h`<span class="payment-account-line"><span class="payment-account-label">${label}</span> <span class="payment-account-number">${value}</span></span>` : '');
+  const entries = d.payments.flatMap(pm => {
+    const name = [pm.code, PAYMENT_MEANS[pm.code] || pm.codeName].filter(Boolean).join(' - ');
+    const extra = [
+      pm.card ? acLine('Card:', [pm.card.pan, pm.card.network, pm.card.holder].filter(Boolean).join(' · ')) : '',
+      pm.mandate ? acLine('Mandate:', pm.mandate.id) : '',
+      pm.mandate ? acLine('Debited account:', pm.mandate.payerAccount) : '',
+    ];
+    const accts = pm.accounts.filter(a => a.id || a.name);
+    if (!name && !accts.length && isBlank(extra)) return [];
+    const entry = body => h`<span class="payment-method-entry">${name ? h`<span class="payment-method-name">${name}</span>` : ''}${body}</span>`;
+    const out = accts.map(a => entry([
+      acLine(isIbanLike(a.id) ? 'IBAN:' : 'Account:', a.id),
+      acLine('Account name:', a.name),
+      acLine('BIC:', a.bic),
+      acLine('Bank:', a.bank),
+    ]));
+    if (!accts.length || !isBlank(extra)) out.push(entry(extra));
+    return out;
+  });
+  const refs = [...new Set(d.payments.flatMap(pm => pm.paymentIds))];
+  return panel('Payment Information', 'معلومات الدفع', [
+    frow('Payment terms', 'شروط الدفع', terms.map(t => h`<span class="multi-line">${t}</span>`)),
+    frow('Payment means', 'وسيلة الدفع', entries, 'payment-means-value'),
+    frow('Payment reference', 'مرجع الدفع', refs.join(', ')),
+  ], 'payment-panel');
+}
+const TX_FLAGS = [
+  ['Free Trade Zone', 'منطقة حرة'], ['Deemed supply', 'توريد مُفترض'],
+  ['Margin scheme', 'آلية الهامش'], ['Summary invoice', 'فاتورة مجمّعة'],
+  ['Continuous supply', 'توريد مستمر'], ['Disclosed agent billing', 'فوترة وكيل مُعلن'],
+  ['E-commerce supply', 'توريد عبر التجارة الإلكترونية'], ['Exports', 'صادرات'],
+];
+function txPanel(d) {
+  const code = d.profileExecutionId;
+  if (!code) return '';
+  const valid = /^[01]{8}$/.test(code);
+  return h`<section class="panel party-card tx-panel">
+    ${heading('Transaction Type:', 'نوع المعاملة', code)}
+    <div class="tx-grid">${TX_FLAGS.map(([en, ar], i) => {
+      const on = valid && code[i] === '1';
+      return h`<label${on ? h` class="on"` : ''}><input type="checkbox" disabled${on ? h` checked` : ''}><span>${en} ${AR(ar)}</span></label>`;
+    })}</div>
+    ${valid ? '' : h`<p class="muted small">This code is not 8 binary digits, so no flags are ticked.</p>`}
   </section>`;
 }
+function otherPanel(d) {
+  return panel('Other Information', 'معلومات اخرى', [
+    frow('Purchase order reference', 'مرجع امر الشراء', d.orderRef),
+    frow('Sales order reference', 'مرجع امر البيع', d.salesOrderRef),
+    frow('Reference Number', 'رقم المرجع', d.buyerReference),
+    d.contractRefs.map(v => frow('Contract reference', 'مرجع العقد', v)),
+    d.projectRefs.map(v => frow('Project reference', 'مرجع المشروع', v)),
+    d.billingRefs.map(b => frow('Billing reference', 'مرجع الفوترة', b.id + (b.date ? ` (${isoDate(b.date)})` : ''))),
+    d.periods.map(p => frow('Invoice period', 'فترة الفاتورة', isoPeriod(p))),
+    frow('Tax point date', 'تاريخ التوريد', isoDate(d.taxPointDate)),
+    d.despatchRefs.map(v => frow('Despatch advice', 'إشعار الشحن', v)),
+    d.receiptRefs.map(v => frow('Receipt advice', 'إشعار الاستلام', v)),
+    d.originatorRefs.map(v => frow('Tender or lot', 'المناقصة', v)),
+    frow('Accounting cost', 'مركز التكلفة', d.accountingCost),
+    d.notes.map(n => frow('Note', 'ملاحظة', n)),
+  ], 'other-panel');
+}
+
+/* C. Lines */
+function linesTable(d) {
+  const cur = d.currency;
+  const sumOf = list => (list.length ? numAmt(sum(list.map(a => a.amount.value)), list[0].amount.cur) : null);
+  const rows = d.lines.map(l => {
+    const gross = l.priceAC.find(a => a.base);
+    const adj = l.priceAC.filter(a => a.amount);
+    const withAmt = l.allowanceCharges.filter(a => a.amount && a.amount.value != null);
+    const second = l.descriptions.join('; ') || (l.sellerId ? l.sellerId.value : '');
+    const bqUnit = l.baseUnit || l.unit;
+    const unitName = UNITS[l.unit] ? UNITS[l.unit][1] : '';
+    let total = l.inclAmount, calc = false;
+    if (!total && val(l.net) != null && val(l.vatAmount) != null) { total = numAmt(l.net.value + l.vatAmount.value, l.net.cur); calc = true; }
+    return h`<tr>
+      <td>${l.id}</td>
+      <td class="desc">${l.name ? h`<div>${l.name}</div>` : ''}${second ? h`<div class="item-sub">${second}</div>` : ''}</td>
+      <td class="qty">${fmtQty(l.qty)}${l.baseQty ? h`<div class="sub-line"><b dir="auto">Base Qty أساس الكمية: </b>${fmtQty(l.baseQty)}${bqUnit ? h`<span class="bq-unit">(${bqUnit})</span>` : ''}</div>` : ''}</td>
+      <td${unitName ? h` title="${unitName}"` : ''}>${l.unit}</td>
+      <td class="num">${money2(gross ? gross.base : l.price, cur, 4)}</td>
+      <td class="num">${adj.map(a => h`<div>${money2(a.amount, cur, 4)}</div>`)}</td>
+      <td class="num">${money2(l.price, cur, 4)}</td>
+      <td class="num">${money2(sumOf(withAmt.filter(a => !a.isCharge)), cur)}</td>
+      <td class="num">${money2(sumOf(withAmt.filter(a => a.isCharge)), cur)}</td>
+      <td class="num">${money2(l.net, cur)}</td>
+      <td>${taxPct(l.taxCat)}</td>
+      <td class="num">${money2(l.vatAmount, cur)}</td>
+      <td class="num"${calc ? h` title="Calculated: line total + item tax"` : ''}>${money2(total, cur)}</td>
+    </tr>`;
+  });
+  return h`<h3 class="section-heading lines-head"><span class="heading-en">Lines</span><span class="heading-ar" lang="ar" dir="rtl">بنود الفاتورة</span></h3>
+  <div class="lines-wrap"><table class="lines">
+    <thead><tr>
+      ${th2('#', '')}${th2('Description', 'الوصف')}${th2('Qty', 'الكمية')}${th2('Unit', 'الوحدة')}
+      ${th2('Base Price', 'أساس السعر', 'right')}${th2('Price Adjustment', 'تعديل السعر', 'right')}${th2('Unit Price', 'سعر الوحدة', 'right')}
+      ${th2('Item Discount', 'خصومات', 'right')}${th2('Item Surcharge', 'رسوم', 'right')}${th2('Line Total', 'إجمالي البند', 'right')}
+      ${th2('Tax %', 'نسبة الضريبة')}${th2('Item Tax Amount', 'قيمة الضريبة', 'right')}${th2('Item Net Total', 'صافي السعر', 'right')}
+    </tr></thead>
+    <tbody>${rows.length ? rows : h`<tr><td colspan="13" class="muted">No ${d.kind === 'CreditNote' ? 'credit note' : 'invoice'} lines found.</td></tr>`}</tbody>
+  </table></div>`;
+}
+function docAllowancesPanel(d) {
+  if (!d.allowanceCharges.length) return '';
+  const cur = d.currency;
+  return h`<section class="panel ac-panel">${heading('Document allowances and charges', 'الخصومات والرسوم على المستند')}
+    <div class="lines-wrap"><table class="att">
+      <thead><tr>${th2('Type', 'النوع')}${th2('Reason', 'السبب')}${th2('Base amount', 'المبلغ الأساسي', 'right')}${th2('%', 'النسبة', 'right')}${th2('Amount', 'المبلغ', 'right')}${th2('Tax', 'الضريبة')}</tr></thead>
+      <tbody>${d.allowanceCharges.map(a => h`<tr>
+        <td>${a.isCharge ? h`Charge ${AR('رسوم')}` : h`Allowance ${AR('خصم')}`}</td>
+        <td>${[a.reason, a.reasonCode ? `(${a.reasonCode})` : ''].filter(Boolean).join(' ')}</td>
+        <td class="num">${money2(a.base, cur)}</td>
+        <td class="num">${a.multiplier ? fmtPct(a.multiplier) : ''}</td>
+        <td class="num">${a.amount ? (a.isCharge ? '+' : '−') : ''}${money2(a.amount, cur)}</td>
+        <td>${a.taxCats.map(taxPct)}</td>
+      </tr>`)}</tbody>
+    </table></div>
+  </section>`;
+}
+
+/* D. Tax breakdown and totals */
+function taxPanel(d) {
+  const t = d.mainTax, cur = d.currency;
+  if (!t) return h`<section class="panel tax-panel">${heading('Tax breakdown', 'تفصيل الضريبة')}<p class="muted">This document has no TaxTotal.</p></section>`;
+  const others = d.otherTax.filter(o => o.amount);
+  return h`<section class="panel tax-panel">${heading('Tax breakdown', 'تفصيل الضريبة')}
+    <table class="vat">
+      <thead><tr>${th2('VAT category', 'فئة الضريبة')}${th2('Rate %', 'النسبة %')}${th2('Taxable base', 'الوعاء الخاضع', 'right')}${th2('Tax amount', 'قيمة الضريبة', 'right')}</tr></thead>
+      <tbody>${t.subtotals.length ? t.subtotals.map(s => h`<tr>
+        <td><b>${s.cat.id}</b>${TAX_CATEGORIES[s.cat.id] ? h` <span class="muted">${TAX_CATEGORIES[s.cat.id]}</span>` : ''}${s.cat.exemptionReason || s.cat.exemptionCode ? h`<span class="vat-ex">${[s.cat.exemptionReason, s.cat.exemptionCode ? `(${s.cat.exemptionCode})` : ''].filter(Boolean).join(' ')}</span>` : ''}</td>
+        <td>${s.percent !== '' ? fmtPct(s.percent) : ''}</td>
+        <td class="num">${money2(s.taxable, cur)}</td>
+        <td class="num">${money2(s.tax, cur)}</td>
+      </tr>`) : h`<tr><td colspan="4" class="muted">No tax subtotals.</td></tr>`}</tbody>
+      <tfoot>
+        <tr class="totals"><th colspan="3">${bil('Total tax', 'إجمالي الضريبة')}</th><td class="num">${money2(t.amount, cur)}</td></tr>
+        ${others.map(o => h`<tr class="totals tax-alt"><th colspan="3">${bil(`Total tax in ${o.amount.cur || 'a second currency'}`, 'إجمالي الضريبة بعملة أخرى')}</th><td class="num">${money2(o.amount, o.amount.cur)}</td></tr>`)}
+      </tfoot>
+    </table>
+  </section>`;
+}
+function totalsPanel(d) {
+  const t = d.totals, cur = d.currency;
+  const row = (en, ar, a, cls) => (a ? h`<tr${cls ? h` class="${cls}"` : ''}><td>${bil(en, ar)}</td><td class="num">${money2(a, cur)}</td></tr>` : '');
+  const rows = [
+    row('Sum of line net amounts', 'مجموع صافي البنود', t.lineExtension),
+    row('Subtotal (excl. tax)', 'الإجمالي دون ضريبة', t.taxExclusive),
+    row('Total (incl. tax)', 'الإجمالي شامل الضريبة', t.taxInclusive),
+    row('Allowances', 'خصومات', t.allowanceTotal),
+    row('Charges', 'رسوم', t.chargeTotal),
+    row('Prepaid Amount', 'مدفوع مسبقاً', t.prepaid),
+    row('Rounding', 'التقريب', t.rounding),
+    row('Amount due', 'المبلغ المستحق', t.payable, 'due'),
+  ];
+  return h`<section class="panel totals-panel">${heading('Totals', 'الإجماليات')}
+    ${isBlank(rows) ? h`<p class="muted">This document has no LegalMonetaryTotal.</p>` : h`<table class="totals"><tbody>${rows}</tbody></table>`}
+  </section>`;
+}
+
+/* E. Attachments and SBDH envelope */
 function fileCell(a, i) {
   const e = a.embedded;
   if (e) {
@@ -1675,123 +1785,119 @@ function fileCell(a, i) {
   if (a.uri) return /^https?:\/\//i.test(a.uri) ? h`<a href="${a.uri}" target="_blank" rel="noopener noreferrer">${a.uri}</a> <span class="muted small">(external link)</span>` : mono(a.uri);
   return '';
 }
-function attachmentsBlock(d) {
+function attachmentsPanel(d) {
   if (!d.attachments.length) return '';
-  return h`<section class="blk"><h2 class="sec">Attachments and supporting documents</h2><div class="tbl-wrap"><table class="grid">
-    <thead><tr><th>Reference</th><th>Description</th><th>File</th></tr></thead>
-    <tbody>${d.attachments.map((a, i) => h`<tr>
-      <td><span class="mono">${a.id}</span>${schemeBadge(a.idScheme)}${a.typeCode ? h`<span class="scheme" title="Document type code">${a.typeCode}</span>` : ''}</td>
-      <td>${[a.description, a.type].filter(Boolean).join(' · ')}</td>
-      <td>${fileCell(a, i)}</td>
-    </tr>`)}</tbody>
-  </table></div></section>`;
+  return h`<section class="panel attachments-panel">${heading('Attachments', 'المرفقات')}
+    <div class="lines-wrap"><table class="att">
+      <thead><tr>${th2('Reference', 'المرجع')}${th2('Description', 'الوصف')}${th2('File', 'الملف')}</tr></thead>
+      <tbody>${d.attachments.map((a, i) => h`<tr>
+        <td><bdi dir="ltr">${a.id}</bdi>${a.typeCode ? h` <span class="muted small" title="Document type code">(${a.typeCode})</span>` : ''}</td>
+        <td>${[a.description, a.type].filter(Boolean).join(' · ')}</td>
+        <td>${fileCell(a, i)}</td>
+      </tr>`)}</tbody>
+    </table></div>
+  </section>`;
 }
-function techBlock(d) {
-  const flags = aeFlags(d);
-  return h`<section class="blk tech"><h2 class="sec">Document details</h2><dl class="kv">
-    ${kv('Customization ID', mono(d.customizationId))}
-    ${kv('Profile ID', mono(d.profileId))}
-    ${kv('Profile execution ID', d.profileExecutionId ? h`<span class="mono">${d.profileExecutionId}</span>${flags ? h` <span class="muted">${flags}</span>` : ''}` : '')}
-    ${kv('UUID', mono(d.uuid))}
-    ${kv('UBL version', d.ublVersion)}
-    ${kv('Root element', h`<span class="mono">${d.rootName}</span> <span class="muted small">${d.ns || 'no namespace'}</span>`)}
-    ${kv('Found inside', d.wrapper ? mono('<' + d.wrapper + '>') : '')}
-  </dl></section>`;
-}
-function envelopeBlock(e) {
+const SCOPE_AR = { DOCUMENTID: 'معرّف نوع المستند', PROCESSID: 'معرّف العملية', COUNTRY_C1: 'بلد المرسل' };
+function envelopePanel(e) {
   if (!e) return '';
   const req = ['DOCUMENTID', 'PROCESSID'];
   const scopes = e.scopes.slice();
   req.forEach(t => { if (!scopes.some(s => s.type.toUpperCase() === t)) scopes.push({ type: t, instance: '', identifier: '', missing: true }); });
   const rank = s => { const i = req.indexOf(s.type.toUpperCase()); return i < 0 ? 9 : i; };
   scopes.sort((a, b) => rank(a) - rank(b));
-  const envId = s => (s.id ? h`<span class="mono">${s.id}</span>${s.authority ? h` <span class="muted small">${s.authority}</span>` : ''}` : h`<span class="empty">empty</span>`);
-  return h`<section class="blk envelope"><h2 class="sec">Envelope <span class="sec-note">Peppol Standard Business Document Header</span></h2>
-    ${e.missingHeader ? h`<p class="muted">The envelope has no StandardBusinessDocumentHeader.</p>` : h`<div class="env-grid">
-      <dl class="kv">
-        ${e.senders.map(s => kv('Sender', envId(s)))}
-        ${e.receivers.map(s => kv('Receiver', envId(s)))}
-        ${kv('Document type', [e.type, e.typeVersion ? 'v' + e.typeVersion : ''].filter(Boolean).join(' '))}
-        ${kv('Standard', mono(e.standard))}
-        ${kv('Instance ID', mono(e.instanceId))}
-        ${kv('Created', fmtDateTime(e.created))}
-        ${kv('Header version', e.headerVersion)}
-      </dl>
-      <div class="tbl-wrap"><table class="grid scopes">
-        <thead><tr><th>Scope</th><th>Value</th><th>Scheme</th></tr></thead>
-        <tbody>${scopes.map(s => h`<tr class="${req.includes(s.type.toUpperCase()) && !s.instance ? 'bad' : ''}">
-          <td><b>${s.type}</b></td>
-          <td class="mono wrap">${s.instance || h`<span class="empty">${s.missing ? 'not present' : 'empty'}</span>`}</td>
-          <td class="muted">${s.identifier}</td>
-        </tr>`)}</tbody>
-      </table></div>
+  const envId = s => (s.id ? s.id + (s.authority ? ` (${s.authority})` : '') : h`<span class="empty">empty</span>`);
+  return h`<section class="panel envelope-panel">${heading('Envelope (SBDH)', 'مغلف الإرسال')}
+    ${e.missingHeader ? h`<p class="muted">The envelope has no StandardBusinessDocumentHeader.</p>` : h`<div class="two-col env-cols">
+      ${ftable([
+        e.senders.map(s => frow('Sender', 'المرسل', envId(s))),
+        e.receivers.map(s => frow('Receiver', 'المستلم', envId(s))),
+        frow('Document type', 'نوع المستند', [e.type, e.typeVersion ? 'v' + e.typeVersion : ''].filter(Boolean).join(' ')),
+        frow('Standard', 'المعيار', e.standard),
+        frow('Instance ID', 'معرّف النسخة', e.instanceId),
+        frow('Created', 'تاريخ الإنشاء', e.created),
+        frow('Header version', 'إصدار الترويسة', e.headerVersion),
+      ])}
+      ${ftable(scopes.map(s => {
+        const bad = req.includes(s.type.toUpperCase()) && !s.instance;
+        return frow(s.type, SCOPE_AR[s.type.toUpperCase()] || 'النطاق',
+          s.instance ? s.instance + (s.identifier ? ` (${s.identifier})` : '') : h`<span class="empty">${s.missing ? 'not present' : 'empty'}</span>`,
+          bad ? 'bad' : '');
+      }))}
     </div>`}
   </section>`;
 }
+
+/* F. Footer, and the whole sheet */
+function invFooter(d) {
+  if (!d.customizationId && !d.profileId) return '';
+  return h`<footer class="inv-footer">
+    ${d.customizationId ? h`<div>Customization ${AR('التخصيص')}: <bdi dir="ltr">${d.customizationId}</bdi></div>` : ''}
+    ${d.profileId ? h`<div>Profile ${AR('المواصفة')}: <bdi dir="ltr">${d.profileId}</bdi></div>` : ''}
+  </footer>`;
+}
 function renderSheet(d) {
-  const cur = d.currency;
-  const isCN = d.kind === 'CreditNote';
-  const typeName = INVOICE_TYPES[d.typeCode] || '';
-  const s = d.seller || null;
-  const sellerName = s ? s.legalName || s.name : '';
-  const pay = d.totals.payable;
-  return h`<article class="sheet">
-    <header class="doc-head">
-      <div class="letterhead">
-        ${sellerName ? h`<div class="lh-name">${sellerName}</div>` : ''}
-        ${s && s.name && s.legalName && s.name !== s.legalName ? h`<div class="lh-sub">${s.name}</div>` : ''}
-        ${s && s.vatId ? h`<div class="lh-trn"><span class="lbl">${trnLabel(d, s)}</span> <span class="mono">${s.vatId}</span></div>` : ''}
-      </div>
-      <div class="doc-title">
-        <h1>${isCN ? 'Credit Note' : 'Invoice'}</h1>
-        ${d.id ? h`<div class="doc-no">No. <span class="mono">${d.id}</span></div>` : ''}
-        ${d.typeCode ? h`<div class="doc-type">${d.typeCode}${typeName ? ' · ' + typeName : ''}</div>` : ''}
-        <div class="badges"><span class="spec">${specName(d)}</span>${/^true$/i.test(d.copy) ? h`<span class="spec">COPY</span>` : ''}</div>
-        ${pay ? h`<div class="amount-due"><div class="ad-lbl">${isCN ? 'Credit total' : 'Amount due'}</div><div class="ad-val">${money(pay, cur, true)}</div>${d.dueDate ? h`<div class="ad-lbl">Due ${fmtDate(d.dueDate)}</div>` : ''}</div>` : ''}
-      </div>
-    </header>
-    ${metaGrid(d)}
-    ${d.notes.length ? h`<section class="blk notes"><h2 class="sec">Notes</h2>${d.notes.map(n => h`<p>${n}</p>`)}</section>` : ''}
-    <section class="blk parties">
-      ${partyCard('Seller', d.seller, d)}
-      ${partyCard('Buyer', d.buyer, d)}
-      ${partyCard('Payee', d.payee, d)}
-      ${partyCard('Tax representative', d.taxRep, d)}
-      ${d.deliveries.map(deliveryCard)}
-    </section>
-    <section class="blk"><h2 class="sec">Lines${cur ? h`<span class="sec-note">amounts in ${cur}</span>` : ''}</h2>${linesTable(d)}</section>
-    ${allowancesBlock(d)}
-    <section class="blk sum-wrap">${vatBlock(d)}${totalsBlock(d)}</section>
-    ${paymentBlock(d)}
-    ${attachmentsBlock(d)}
-    ${techBlock(d)}
-    ${envelopeBlock(d.envelope)}
+  const extras = [attachmentsPanel(d), envelopePanel(d.envelope)];
+  return h`<article class="sheet inv">
+    ${headerCard(d)}
+    <div class="compact-panels">
+      ${partyPanel('Seller', 'البائع', d.seller, 'seller-panel')}
+      ${partyPanel('Buyer', 'المشتري', d.buyer, 'buyer-panel', ['Buyer identifier', 'معرّف المشتري'])}
+      ${partyPanel('Payee', 'المستفيد', d.payee, 'payee-panel', ['Payee identifier', 'معرّف المستفيد'])}
+      ${partyPanel('Tax representative', 'الممثل الضريبي', d.taxRep, 'taxrep-panel')}
+      ${d.deliveries.map(dl => deliveryPanel(dl, d))}
+      ${paymentPanel(d)}
+      ${txPanel(d)}
+      ${otherPanel(d)}
+    </div>
+    ${linesTable(d)}
+    ${docAllowancesPanel(d)}
+    <div class="two-col sums">${taxPanel(d)}${totalsPanel(d)}</div>
+    ${isBlank(extras) ? '' : h`<div class="extra-panels">${extras}</div>`}
+    ${invFooter(d)}
   </article>`;
 }
+
+/* Checks panel ("Things to review"): open when there is something to look at. */
 function checksPanel(c) {
   const n = c.warnings.length, p = c.passed.length;
   const plural = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
-  return h`<section class="checks ${n ? 'has-warn' : 'all-ok'}" aria-label="Things to review">
-    <div class="checks-head">
+  const passedList = h`<ul>${c.passed.map(x => h`<li data-code="${x.code}"><span class="ok-mark">✓</span><span class="p-area">${x.area}</span>${x.message}</li>`)}</ul>`;
+  return h`<details class="checks ${n ? 'has-warn' : 'all-ok'}"${n ? h` open` : ''}>
+    <summary class="checks-head">
       <span class="checks-icon" aria-hidden="true">${n ? '!' : '✓'}</span>
-      <h2>${n ? 'Things to review' : 'No issues found'}</h2>
-      <span class="pill ${n ? 'warn' : 'ok'}">${n ? plural(n, 'warning') : `${plural(p, 'check')} passed`}</span>
+      <h2>Things to review</h2>
+      <span class="pill ${n ? 'warn' : 'ok'}">${n ? plural(n, 'warning') : `No issues · ${plural(p, 'check')} passed`}</span>
       <span class="checks-note">Hints only. This is not XSD or Schematron validation.</span>
-    </div>
+    </summary>
     ${n ? h`<ul class="warn-list">${c.warnings.map(w => h`<li class="warn-item" data-code="${w.code}">
       <span class="w-area">${w.area}</span>
       <div><div class="w-msg">${w.message}</div><div class="w-fv"><code>${w.field}</code>${w.value !== '' ? h`<span class="eq">=</span><code class="w-val">${w.value}</code>` : ''}</div></div>
     </li>`)}</ul>` : ''}
-    ${p ? h`<details class="passed"><summary>${plural(p, 'check')} passed</summary><ul>${c.passed.map(x => h`<li data-code="${x.code}"><span class="ok-mark">✓</span><span class="p-area">${x.area}</span>${x.message}</li>`)}</ul></details>` : ''}
-  </section>`;
+    ${p ? (n ? h`<details class="passed"><summary>${plural(p, 'check')} passed</summary>${passedList}</details>` : h`<div class="passed passed-open">${passedList}</div>`) : ''}
+  </details>`;
 }
+/* Error panel, shown above the empty-state card. */
 function errorPanel(res) {
+  const m = res.kind === 'parse' ? /line (\d+)/i.exec(res.message || '') : null;
+  const ln = m ? Number(m[1]) : 0;
+  let excerpt = '';
+  if (ln && res.text) {
+    const lines = res.text.split(/\r\n|\r|\n/);
+    const from = Math.max(1, ln - 2), to = Math.min(lines.length, ln + 2);
+    const w = String(to).length;
+    excerpt = lines.slice(from - 1, to).map((l, i) => {
+      const n = from + i;
+      return `${String(n).padStart(w, ' ')}${n === ln ? ' ▶ ' : '   '}${l.length > 200 ? l.slice(0, 200) + '…' : l}`;
+    }).join('\n');
+  }
   return h`<div class="alert" role="alert">
     <h2>${res.title}</h2>
     <p>${res.kind === 'parse' ? 'The browser could not parse this input as XML. Parser message:' : res.message}</p>
-    ${res.kind === 'parse' ? h`<pre>${res.message}</pre><p class="muted small">The Raw XML tab shows the input with line numbers.</p>` : ''}
+    ${res.kind === 'parse' ? h`<pre>${res.message}</pre>` : ''}
+    ${excerpt ? h`<pre class="err-excerpt">${excerpt}</pre>` : ''}
   </div>
-  ${res.envelope ? h`<article class="sheet">${envelopeBlock(res.envelope)}</article>` : ''}`;
+  ${res.envelope ? h`<article class="sheet inv">${envelopePanel(res.envelope)}</article>` : ''}`;
 }
 
 /* ============================================================
@@ -1873,6 +1979,8 @@ function numberedSource(src, errLine) {
    ============================================================ */
 const $ = id => document.getElementById(id);
 const state = { res: null, copyText: '', blobUrls: [] };
+const DEFAULT_TITLE = document.title;
+const setEmpty = on => document.body.classList.toggle('is-empty', on);
 
 function attachDownloads(root, d) {
   root.querySelectorAll('a[data-att]').forEach(link => {
@@ -1901,6 +2009,7 @@ function renderRaw(res) {
 function renderResult(res) {
   const inv = $('view-invoice');
   const count = $('warn-count');
+  const errBox = $('load-error');
   if (res.ok) {
     const d = res.data;
     setHtml(inv, h`${d.nsUnexpected ? h`<div class="notice">The root element is <code>${d.rootName}</code> but its namespace is <code>${d.ns || '(none)'}</code>, not the UBL 2.1 namespace. Displayed anyway.</div>` : ''}
@@ -1912,13 +2021,35 @@ function renderResult(res) {
     count.title = n ? `${n} thing${n === 1 ? '' : 's'} to review` : '';
     $('source-info').textContent = `${res.source} · ${d.kind === 'CreditNote' ? 'Credit note' : 'Invoice'} ${d.id || '(no number)'}${d.envelope ? ' · SBDH envelope' : ''}`;
     document.title = `${d.kind === 'CreditNote' ? 'Credit Note' : 'Invoice'} ${d.id || ''} · E-Invoice Viewer`;
+    setHtml(errBox, '');
+    setEmpty(false);
   } else {
-    setHtml(inv, errorPanel(res));
+    setHtml(errBox, errorPanel(res));
+    setHtml(inv, '');
     count.hidden = true;
     $('source-info').textContent = `${res.source} · could not be displayed`;
-    document.title = 'UAE E-Invoice Viewer · PINT AE / UBL 2.1';
+    document.title = DEFAULT_TITLE;
+    setEmpty(true);
   }
   renderRaw(res);
+}
+/* Close: back to the start screen, releasing everything the last document used. */
+function resetToEmpty() {
+  state.blobUrls.forEach(u => URL.revokeObjectURL(u));
+  state.blobUrls = [];
+  state.res = null;
+  state.copyText = '';
+  setHtml($('view-invoice'), '');
+  setHtml($('load-error'), '');
+  $('raw-xml').textContent = '';
+  $('raw-info').textContent = '';
+  $('warn-count').hidden = true;
+  $('source-info').textContent = '';
+  document.title = DEFAULT_TITLE;
+  selectTab('invoice');
+  setEmpty(true);
+  window.scrollTo(0, 0);
+  $('es-upload').focus();
 }
 function load(textIn, source) {
   state.blobUrls.forEach(u => URL.revokeObjectURL(u));
@@ -1978,12 +2109,17 @@ function renderPasted() {
 }
 $('btn-open').addEventListener('click', () => $('file-input').click());
 $('file-input').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) readFile(f); e.target.value = ''; });
-$('btn-paste').addEventListener('click', () => { dlg.showModal(); pasteText.focus(); pasteText.select(); });
+const openPaste = () => { dlg.showModal(); pasteText.focus(); pasteText.select(); };
+$('btn-paste').addEventListener('click', openPaste);
+$('es-upload').addEventListener('click', () => $('file-input').click());
+$('es-paste').addEventListener('click', openPaste);
 $('paste-go').addEventListener('click', renderPasted);
 dlg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
 pasteText.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); renderPasted(); } });
 $('btn-sample').addEventListener('click', () => load(sampleText(), 'Built-in sample (fictional)'));
+$('es-sample').addEventListener('click', () => load(sampleText(), 'Built-in sample (fictional)'));
 $('btn-print').addEventListener('click', () => window.print());
+$('btn-close').addEventListener('click', resetToEmpty);
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => selectTab(t.dataset.tab)));
 $('btn-copy').addEventListener('click', async () => toast((await copyText(state.copyText)) ? 'XML copied to the clipboard' : 'Copy failed. Select the text and copy it manually.'));
 
@@ -2026,8 +2162,6 @@ window.addEventListener('drop', e => {
 
 /* Small hook for automated tests; changes nothing in the UI. */
 window.EInvoiceViewer = Object.freeze({ load, processXml, CHECK_CODES: Object.keys(CHECKS) });
-
-load(sampleText(), 'Built-in sample (fictional)');
 })();
 </script>
 </body>
